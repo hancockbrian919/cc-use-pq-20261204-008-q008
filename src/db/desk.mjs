@@ -11,6 +11,7 @@ import { declarationProof, lookupMaterial, receiptView, personView, roomView, st
 import { audit, origin, timeline, traceBody } from '../review/audit.mjs';
 import { canonical, code, expect, fields, hash, random, text, utc } from '../trust/values.mjs';
 import { proposeExhibit, openExhibit, closeExhibit, exhibitCheckin, exhibitView } from '../work/exhibits.mjs';
+import { certifyCorrection, correctionList, correctionView, decideCorrection, proofCorrection, startCorrection } from '../work/corrections.mjs';
 import { editionView, issueEdition } from '../review/status-edition.mjs';
 import { identityImpact, reviewInbox, reviewRevision } from '../review/operations.mjs';
 import { certificateChain, inspectRecovery, seatHistory } from '../review/custody.mjs';
@@ -26,12 +27,16 @@ const actions = new Map([
   ['exit', exitSession], ['end', endSession], ['sweep', sweepSeats], ['declare', recordDeclaration], ['review', decideDeclaration], ['issue', issueCertificate],
   ['receipt', receiptCertificate], ['revoke', revokeCertificate],
   ['exhibit', proposeExhibit], ['approve-exhibit', openExhibit], ['close-exhibit', closeExhibit],
-  ['exhibit-checkin', exhibitCheckin], ['status-edition', issueEdition],
+  ['exhibit-checkin', exhibitCheckin],
+  ['correction-start', startCorrection], ['correction-proof', proofCorrection],
+  ['correction-evidence', certifyCorrection], ['correction-decide', decideCorrection],
+  ['status-edition', issueEdition],
 ]);
 const views = new Map([
   ['seat-checks', seatRepairView], ['seat-history', seatHistory], ['certificate-chain', certificateChain], ['recovery-case', inspectRecovery],
   ['room', roomView], ['person', personView], ['declaration-proof', declarationProof], ['verify', verifyView],
-  ['exhibit', exhibitView], ['edition', editionView], ['review-inbox', reviewInbox],
+  ['exhibit', exhibitView], ['correction', correctionView], ['corrections', correctionList],
+  ['edition', editionView], ['review-inbox', reviewInbox],
   ['impact', identityImpact], ['revisions', reviewRevision], ['receipts', receiptView], ['my-declarations', studentView], ['material-index', lookupMaterial], ['audit', audit], ['timeline', timeline],
 ]);
 

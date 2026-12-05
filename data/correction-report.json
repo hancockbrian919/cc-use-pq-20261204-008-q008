@@ -1,0 +1,892 @@
+{
+  "generatedAt": "2026-12-05T01:25:37.386Z",
+  "db": "/workspace/data/correction.sqlite",
+  "site": "协作练习工作坊",
+  "acts": {
+    "actOne": {
+      "timeline": [
+        {
+          "at": "2026-12-04T06:00:30.000Z",
+          "action": "exhibit-checkin",
+          "request": "wrong-arrival",
+          "actor": "checker",
+          "desk": "desk-a",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0"
+        },
+        {
+          "at": "2026-12-04T06:00:32.000Z",
+          "action": "correction-start",
+          "request": "corr-start-1",
+          "actor": "checker",
+          "claimant": "student-b"
+        },
+        {
+          "at": "2026-12-04T06:00:33.000Z",
+          "action": "correction-proof",
+          "request": "corr-proof-1",
+          "actor": "student-b"
+        },
+        {
+          "at": "2026-12-04T06:00:35.000Z",
+          "action": "correction-evidence",
+          "request": "corr-evidence-1",
+          "actor": "host"
+        },
+        {
+          "at": "2026-12-04T06:00:36.000Z",
+          "action": "correction-decide",
+          "request": "corr-decide-1",
+          "actor": "reviewer",
+          "resolution": "reattributed"
+        },
+        {
+          "at": "2026-12-04T06:00:38.000Z",
+          "action": "exhibit-checkin",
+          "request": "a-first-arrival",
+          "actor": "checker",
+          "desk": "desk-b",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0"
+        }
+      ],
+      "originalCheckin": {
+        "exhibit": "corr-fair",
+        "checkin": "wrong-arrival",
+        "desk": "desk-a",
+        "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+        "seatsLeft": 1
+      },
+      "start": {
+        "correction": "corr-start-1",
+        "arrival": "wrong-arrival",
+        "exhibit": "corr-fair",
+        "room": "east",
+        "originalAlias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+        "seenCertificate": "issue-a-base-piece",
+        "claimant": "student-b",
+        "nonce": "2a96c99b7cec8fbaf151084e5dfd7c2d744cff696209af4c36f56da71719c969",
+        "expires": 1796364260000,
+        "status": "waiting-hold"
+      },
+      "proof": {
+        "correction": "corr-start-1",
+        "status": "proved",
+        "proof": "8202ea7c2c111dc4e2aefe77975de56d47799cbfca94d13b1ce81d3588390355",
+        "material": "ae61e7f0f974286c24e702ab020e232c9ec54539c9db29be95b38e0ee0b7e830"
+      },
+      "certification": {
+        "correction": "corr-start-1",
+        "status": "certified",
+        "certifier": "host"
+      },
+      "decision": {
+        "correction": "corr-start-1",
+        "decision": "accept",
+        "resolution": "reattributed",
+        "arrival": "wrong-arrival",
+        "exhibit": "corr-fair",
+        "effectivePerson": "student-b",
+        "resolvedArrival": null,
+        "counts": {
+          "recorded": 1,
+          "effective": 1,
+          "capacity": 2
+        },
+        "status": "accepted"
+      },
+      "pendingExhibit": {
+        "exhibit": "corr-fair",
+        "room": "east",
+        "label": "展评归属更正现场",
+        "state": "open",
+        "capacity": 2,
+        "attended": 1,
+        "recorded": 1,
+        "items": [
+          {
+            "id": "wrong-arrival",
+            "desk": "desk-a",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364030000,
+            "current": true,
+            "effectivePerson": "student-a",
+            "counted": true,
+            "correction": {
+              "id": "corr-start-1",
+              "state": "pending",
+              "decision": null,
+              "resolution": null,
+              "claimant": "student-b",
+              "reviewer": null,
+              "decided": null
+            }
+          }
+        ],
+        "next": null
+      },
+      "exhibitAfterCorrection": {
+        "exhibit": "corr-fair",
+        "room": "east",
+        "label": "展评归属更正现场",
+        "state": "open",
+        "capacity": 2,
+        "attended": 1,
+        "recorded": 1,
+        "items": [
+          {
+            "id": "wrong-arrival",
+            "desk": "desk-a",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364030000,
+            "current": true,
+            "effectivePerson": "student-b",
+            "counted": true,
+            "correction": {
+              "id": "corr-start-1",
+              "state": "accepted",
+              "decision": "accept",
+              "resolution": "reattributed",
+              "claimant": "student-b",
+              "reviewer": "reviewer",
+              "decided": 1796364036000
+            }
+          }
+        ],
+        "next": null
+      },
+      "dossier": {
+        "correction": "corr-start-1",
+        "state": "accepted",
+        "exhibit": {
+          "id": "corr-fair",
+          "label": "展评归属更正现场",
+          "starts": 1796364030000,
+          "ends": 1796364260000,
+          "capacity": 2,
+          "closed": null
+        },
+        "originalRecord": {
+          "arrival": "wrong-arrival",
+          "desk": "desk-a",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+          "certificate": "issue-a-base-piece",
+          "verifier": "checker",
+          "checked": 1796364030000
+        },
+        "seenCredential": {
+          "id": "issue-a-base-piece",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+          "audience": "showcase",
+          "documentMatches": true,
+          "signatureValid": true,
+          "current": "current",
+          "owner": "student-a",
+          "ownerLabel": "合成练习者 student-a"
+        },
+        "claimant": {
+          "person": "student-b",
+          "label": "合成练习者 student-b",
+          "epoch": 1,
+          "suspended": null,
+          "membership": {
+            "room": "east",
+            "admitted": 1796364017000,
+            "removed": null
+          },
+          "credentials": [
+            {
+              "id": "key-student-b",
+              "epoch": 1,
+              "fingerprint": "4da33a724b784e248cd0ab5498b9ba35e958d0d074b797a8dd22bfef579b55ce",
+              "starts": 1796364018000,
+              "ends": 1796365000000,
+              "revoked": null
+            }
+          ],
+          "showcaseCertificates": [
+            {
+              "id": "issue-b-base-piece",
+              "alias": "cf1b506a16e8d9f48b0b93dd80ed3c9067ead5157ddf3ece3ed8409761c472af",
+              "issued": 1796364027000,
+              "expires": 1796366000000,
+              "revoked": null,
+              "status": "current"
+            }
+          ]
+        },
+        "evidence": {
+          "nonce": "2a96c99b7cec8fbaf151084e5dfd7c2d744cff696209af4c36f56da71719c969",
+          "expires": 1796364260000,
+          "holdCredential": "key-student-b",
+          "holdEpoch": 1,
+          "holdAt": 1796364033000,
+          "holdProof": true,
+          "holdValid": true,
+          "material": "ae61e7f0f974286c24e702ab020e232c9ec54539c9db29be95b38e0ee0b7e830",
+          "certifiedBy": "host",
+          "certifiedAt": 1796364035000,
+          "certificationNote": "独立现场材料经 host 当场核证，与 B 持有证明及所见工位一致"
+        },
+        "decision": {
+          "decision": "accept",
+          "decided": 1796364036000,
+          "reviewer": "reviewer",
+          "note": "时间落在场次内、同属 corr-fair、B 成员资格与持有凭据有效，更正成立",
+          "resolution": "reattributed",
+          "resolvedArrival": null,
+          "openedBy": "checker",
+          "opened": 1796364032000,
+          "openNote": "展评结束前发现 desk-a 到场者与所验凭证持有人不符"
+        },
+        "effective": {
+          "person": "student-b",
+          "counted": true
+        },
+        "counts": {
+          "recorded": 1,
+          "effective": 1,
+          "capacity": 2
+        }
+      },
+      "followUpCheckin": {
+        "exhibit": "corr-fair",
+        "checkin": "a-first-arrival",
+        "desk": "desk-b",
+        "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+        "seatsLeft": 0
+      },
+      "exhibitFinal": {
+        "exhibit": "corr-fair",
+        "room": "east",
+        "label": "展评归属更正现场",
+        "state": "open",
+        "capacity": 2,
+        "attended": 2,
+        "recorded": 2,
+        "items": [
+          {
+            "id": "a-first-arrival",
+            "desk": "desk-b",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364038000,
+            "current": true,
+            "effectivePerson": "student-a",
+            "counted": true,
+            "correction": null
+          },
+          {
+            "id": "wrong-arrival",
+            "desk": "desk-a",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364030000,
+            "current": true,
+            "effectivePerson": "student-b",
+            "counted": true,
+            "correction": {
+              "id": "corr-start-1",
+              "state": "accepted",
+              "decision": "accept",
+              "resolution": "reattributed",
+              "claimant": "student-b",
+              "reviewer": "reviewer",
+              "decided": 1796364036000
+            }
+          }
+        ],
+        "next": null
+      },
+      "affected": {
+        "studentA": {
+          "person": {
+            "person": "student-a",
+            "label": "合成练习者 student-a",
+            "epoch": 1,
+            "suspended": null,
+            "credentials": [
+              {
+                "id": "key-student-a",
+                "epoch": 1,
+                "fingerprint": "5998e11f108701b41800e90b3cf707ee63235878da4ec0a85302b1c5d3b641cc",
+                "starts": 1796364006000,
+                "ends": 1796365000000,
+                "revoked": null
+              }
+            ],
+            "memberships": [
+              {
+                "room": "east",
+                "admitted": 1796364005000,
+                "removed": null
+              }
+            ],
+            "recoveries": []
+          },
+          "verify": {
+            "id": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "audience": "showcase",
+            "material": "d219a7a04bc65344619fb164432a6891e96b563c7898c9353003315dc1150d84",
+            "authentic": true,
+            "current": true,
+            "status": "current",
+            "inspector": "checker"
+          },
+          "certificateChain": {
+            "status": "current",
+            "proofValid": true
+          }
+        },
+        "studentB": {
+          "person": {
+            "person": "student-b",
+            "label": "合成练习者 student-b",
+            "epoch": 1,
+            "suspended": null,
+            "credentials": [
+              {
+                "id": "key-student-b",
+                "epoch": 1,
+                "fingerprint": "4da33a724b784e248cd0ab5498b9ba35e958d0d074b797a8dd22bfef579b55ce",
+                "starts": 1796364018000,
+                "ends": 1796365000000,
+                "revoked": null
+              }
+            ],
+            "memberships": [
+              {
+                "room": "east",
+                "admitted": 1796364017000,
+                "removed": null
+              }
+            ],
+            "recoveries": []
+          },
+          "qualification": {
+            "person": "student-b",
+            "label": "合成练习者 student-b",
+            "epoch": 1,
+            "suspended": null,
+            "membership": {
+              "room": "east",
+              "admitted": 1796364017000,
+              "removed": null
+            },
+            "credentials": [
+              {
+                "id": "key-student-b",
+                "epoch": 1,
+                "fingerprint": "4da33a724b784e248cd0ab5498b9ba35e958d0d074b797a8dd22bfef579b55ce",
+                "starts": 1796364018000,
+                "ends": 1796365000000,
+                "revoked": null
+              }
+            ],
+            "showcaseCertificates": [
+              {
+                "id": "issue-b-base-piece",
+                "alias": "cf1b506a16e8d9f48b0b93dd80ed3c9067ead5157ddf3ece3ed8409761c472af",
+                "issued": 1796364027000,
+                "expires": 1796366000000,
+                "revoked": null,
+                "status": "current"
+              }
+            ]
+          }
+        }
+      },
+      "correctionsList": {
+        "room": "east",
+        "items": [
+          {
+            "id": "corr-start-1",
+            "arrival": "wrong-arrival",
+            "exhibit": "corr-fair",
+            "claimant": "student-b",
+            "opened_by": "checker",
+            "opened": 1796364032000,
+            "decision": "accept",
+            "decided": 1796364036000,
+            "reviewer": "reviewer",
+            "resolution": "reattributed",
+            "resolved_arrival": null,
+            "certified_by": "host",
+            "certified_at": 1796364035000,
+            "proved": true,
+            "state": "accepted"
+          }
+        ],
+        "next": null
+      },
+      "audit": {
+        "through": 28,
+        "hash": "cbea34c2b7e49a56f193913a4670b5b746d49b86de0de14183fe887813173170",
+        "checkedCurrentState": true,
+        "status": "verified",
+        "problems": []
+      }
+    },
+    "actTwo": {
+      "decision": {
+        "correction": "corr-start-2",
+        "decision": "accept",
+        "resolution": "already-arrived",
+        "arrival": "wrong-cab",
+        "exhibit": "dup-fair",
+        "effectivePerson": "student-a",
+        "resolvedArrival": "b-own-cab",
+        "counts": {
+          "recorded": 2,
+          "effective": 1,
+          "capacity": 3
+        },
+        "status": "accepted"
+      },
+      "dossier": {
+        "correction": "corr-start-2",
+        "state": "accepted",
+        "exhibit": {
+          "id": "dup-fair",
+          "label": "另一台柜同场复核",
+          "starts": 1796364044000,
+          "ends": 1796364360000,
+          "capacity": 3,
+          "closed": null
+        },
+        "originalRecord": {
+          "arrival": "wrong-cab",
+          "desk": "cab-a",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+          "certificate": "issue-a-base-piece",
+          "verifier": "checker",
+          "checked": 1796364045000
+        },
+        "seenCredential": {
+          "id": "issue-a-base-piece",
+          "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+          "audience": "showcase",
+          "documentMatches": true,
+          "signatureValid": true,
+          "current": "current",
+          "owner": "student-a",
+          "ownerLabel": "合成练习者 student-a"
+        },
+        "claimant": {
+          "person": "student-b",
+          "label": "合成练习者 student-b",
+          "epoch": 1,
+          "suspended": null,
+          "membership": {
+            "room": "east",
+            "admitted": 1796364017000,
+            "removed": null
+          },
+          "credentials": [
+            {
+              "id": "key-student-b",
+              "epoch": 1,
+              "fingerprint": "4da33a724b784e248cd0ab5498b9ba35e958d0d074b797a8dd22bfef579b55ce",
+              "starts": 1796364018000,
+              "ends": 1796365000000,
+              "revoked": null
+            }
+          ],
+          "showcaseCertificates": [
+            {
+              "id": "issue-b-base-piece",
+              "alias": "cf1b506a16e8d9f48b0b93dd80ed3c9067ead5157ddf3ece3ed8409761c472af",
+              "issued": 1796364027000,
+              "expires": 1796366000000,
+              "revoked": null,
+              "status": "current"
+            }
+          ]
+        },
+        "evidence": {
+          "nonce": "3b6fcf9e04d6191e97cafa4b5b7bd569f7bed93ec21df98504e1500cffe6acaf",
+          "expires": 1796364360000,
+          "holdCredential": "key-student-b",
+          "holdEpoch": 1,
+          "holdAt": 1796364047000,
+          "holdProof": true,
+          "holdValid": true,
+          "material": "e1b99780a84a37f21853ce7ebb72c5fe20e77251ccc71999ca9be3dac39ce74a",
+          "certifiedBy": "host",
+          "certifiedAt": 1796364048000,
+          "certificationNote": "两台柜现场材料与既有签到相互印证"
+        },
+        "decision": {
+          "decision": "accept",
+          "decided": 1796364049000,
+          "reviewer": "reviewer",
+          "note": "B 已在另一台柜合法到场：不重复记到场，保留两条原始记录与 B 的有效事实",
+          "resolution": "already-arrived",
+          "resolvedArrival": "b-own-cab",
+          "openedBy": "checker",
+          "opened": 1796364046000,
+          "openNote": "复核发现 B 已在 cab-b 为同场办理合法签到"
+        },
+        "effective": {
+          "person": "student-a",
+          "counted": false
+        },
+        "counts": {
+          "recorded": 2,
+          "effective": 1,
+          "capacity": 3
+        }
+      },
+      "exhibitBeforeFollowUp": {
+        "exhibit": "dup-fair",
+        "room": "east",
+        "label": "另一台柜同场复核",
+        "state": "open",
+        "capacity": 3,
+        "attended": 1,
+        "recorded": 2,
+        "items": [
+          {
+            "id": "b-own-cab",
+            "desk": "cab-b",
+            "certificate": "issue-b-base-piece",
+            "alias": "cf1b506a16e8d9f48b0b93dd80ed3c9067ead5157ddf3ece3ed8409761c472af",
+            "verifier": "checker",
+            "checked": 1796364044000,
+            "current": true,
+            "effectivePerson": "student-b",
+            "counted": true,
+            "correction": null
+          },
+          {
+            "id": "wrong-cab",
+            "desk": "cab-a",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364045000,
+            "current": true,
+            "effectivePerson": "student-a",
+            "counted": false,
+            "correction": {
+              "id": "corr-start-2",
+              "state": "accepted",
+              "decision": "accept",
+              "resolution": "already-arrived",
+              "claimant": "student-b",
+              "reviewer": "reviewer",
+              "decided": 1796364049000
+            }
+          }
+        ],
+        "next": null
+      },
+      "followUpCheckin": {
+        "exhibit": "dup-fair",
+        "checkin": "a-real-cab",
+        "desk": "cab-c",
+        "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+        "seatsLeft": 1
+      },
+      "exhibitFinal": {
+        "exhibit": "dup-fair",
+        "room": "east",
+        "label": "另一台柜同场复核",
+        "state": "open",
+        "capacity": 3,
+        "attended": 2,
+        "recorded": 3,
+        "items": [
+          {
+            "id": "a-real-cab",
+            "desk": "cab-c",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364051000,
+            "current": true,
+            "effectivePerson": "student-a",
+            "counted": true,
+            "correction": null
+          },
+          {
+            "id": "b-own-cab",
+            "desk": "cab-b",
+            "certificate": "issue-b-base-piece",
+            "alias": "cf1b506a16e8d9f48b0b93dd80ed3c9067ead5157ddf3ece3ed8409761c472af",
+            "verifier": "checker",
+            "checked": 1796364044000,
+            "current": true,
+            "effectivePerson": "student-b",
+            "counted": true,
+            "correction": null
+          },
+          {
+            "id": "wrong-cab",
+            "desk": "cab-a",
+            "certificate": "issue-a-base-piece",
+            "alias": "1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0",
+            "verifier": "checker",
+            "checked": 1796364045000,
+            "current": true,
+            "effectivePerson": "student-a",
+            "counted": false,
+            "correction": {
+              "id": "corr-start-2",
+              "state": "accepted",
+              "decision": "accept",
+              "resolution": "already-arrived",
+              "claimant": "student-b",
+              "reviewer": "reviewer",
+              "decided": 1796364049000
+            }
+          }
+        ],
+        "next": null
+      },
+      "audit": {
+        "through": 37,
+        "hash": "13d8ac850c5922a07e9eafe1743b3bff86e091dd7df3a4505c2bca0f526ccbd4",
+        "checkedCurrentState": true,
+        "status": "verified",
+        "problems": []
+      }
+    }
+  },
+  "rejections": [
+    {
+      "request": "start-wrong-room",
+      "actor": "west-checker",
+      "at": "2026-12-04T06:00:31.000Z",
+      "code": "room_scope",
+      "message": "教务人员不负责此课堂"
+    },
+    {
+      "request": "start-wrong-role",
+      "actor": "reviewer",
+      "at": "2026-12-04T06:00:31.000Z",
+      "code": "role",
+      "message": "教务人员没有所需职责"
+    },
+    {
+      "request": "repeat-before-correction",
+      "actor": "checker",
+      "at": "2026-12-04T06:00:31.000Z",
+      "code": "exhibit_duplicate",
+      "message": "此课内身份已经到场"
+    },
+    {
+      "request": "repeat-while-pending",
+      "actor": "checker",
+      "at": "2026-12-04T06:00:32.000Z",
+      "code": "exhibit_duplicate",
+      "message": "此课内身份已经到场"
+    },
+    {
+      "request": "hold-proof-wrong-key",
+      "actor": "student-b",
+      "at": "2026-12-04T06:00:33.000Z",
+      "code": "signature",
+      "message": "签名与办理材料不匹配"
+    },
+    {
+      "request": "decide-before-evidence",
+      "actor": "reviewer",
+      "at": "2026-12-04T06:00:34.000Z",
+      "code": "correction_evidence",
+      "message": "新的现场持有证明或独立材料核证尚未齐备"
+    },
+    {
+      "request": "certify-by-original-checker",
+      "actor": "checker",
+      "at": "2026-12-04T06:00:34.000Z",
+      "code": "correction_independent",
+      "message": "原核验员不能核证本更正所依据的独立现场材料"
+    },
+    {
+      "request": "certify-wrong-material",
+      "actor": "host",
+      "at": "2026-12-04T06:00:34.000Z",
+      "code": "correction_material",
+      "message": "核证材料摘要与持有证明绑定的材料不符"
+    },
+    {
+      "request": "decide-wrong-material",
+      "actor": "reviewer",
+      "at": "2026-12-04T06:00:35.000Z",
+      "code": "correction_material",
+      "message": "决定所核对的材料摘要与证据绑定不符"
+    },
+    {
+      "request": "a-duplicate-after-first",
+      "actor": "checker",
+      "at": "2026-12-04T06:00:39.000Z",
+      "code": "exhibit_duplicate",
+      "message": "此课内身份已经到场"
+    }
+  ],
+  "checks": [
+    {
+      "name": "台账初始化并取得发行公钥",
+      "ok": true,
+      "detail": "协作练习工作坊"
+    },
+    {
+      "name": "A 与 B 是两个独立身份",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "原签到被接受并记录 A 的别名",
+      "ok": true,
+      "detail": "wrong-arrival alias=1df60e44dddbce4fee5df9efb6c722cf7c9f612b089fd91085e798308474daf0 seatsLeft=1"
+    },
+    {
+      "name": "更正单由原核验员发起",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正等待中有效归属仍是被记名的 A",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B 的新现场持有证明通过",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "独立现场材料由非原核验员核证",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "核证后、决定前状态为 waiting-decision",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正决定为 accept 且 resolution=reattributed",
+      "ok": true,
+      "detail": "{\"recorded\":1,\"effective\":1,\"capacity\":2}"
+    },
+    {
+      "name": "更正后有效计数仍为 1（同一笔真实到场改归属，不新增到场）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "展场视图显示原行有效归属 B 且原凭证行保留",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正档案：所见凭证签名与文档绑定均有效、原持有人为 A",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正档案：B 持有证明重验有效、材料已由 host 核证、决定人为 reviewer",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正档案：B 当前具备课堂成员与现行展示凭证资格",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A 第一次真实签到成功且席位按真实占用计为满",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第一幕终态：记录 2 条、有效到场 2 人（B 经更正归属 + A 首次签到）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A 当前资格：未暂停、成员有效、登记凭据未撤销、展示凭证 current、链证明有效",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "B 当前资格：身份代次 1、未暂停",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "更正列表可见已受理更正且审计链 verified",
+      "ok": true,
+      "detail": "audit through=28 problems=0"
+    },
+    {
+      "name": "B 在另一台柜的合法签到先行成立",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二笔误记签到（A 别名）被接受",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二幕决定 resolution=already-arrived 并指向 B 的合法签到",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二幕计数：原始 2 条、有效 1 人（仅 B 的合法签到）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二幕视图：b-own-cab 计入 B，wrong-cab 保留但不计有效占用",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二幕档案指向既有合法签到且持有证明有效",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "A 在第二场首次签到成功，seatsLeft 按有效占用 1 计算为 1",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "第二幕终态：记录 3 条、有效到场 2 人（B 既有合法签到 + A 首次签到）",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "全台账审计链与当前关系一致",
+      "ok": true,
+      "detail": "through=37 problems=none"
+    }
+  ],
+  "issuerPublicKey": "MCowBQYDK2VwAyEADU7NzXpGuKPcKSuvDSQEd3taigErV8+ApoVyeRo0Shc=",
+  "audit": {
+    "actOne": {
+      "through": 28,
+      "hash": "cbea34c2b7e49a56f193913a4670b5b746d49b86de0de14183fe887813173170",
+      "checkedCurrentState": true,
+      "status": "verified",
+      "problems": []
+    },
+    "actTwo": {
+      "through": 37,
+      "hash": "13d8ac850c5922a07e9eafe1743b3bff86e091dd7df3a4505c2bca0f526ccbd4",
+      "checkedCurrentState": true,
+      "status": "verified",
+      "problems": []
+    }
+  }
+}

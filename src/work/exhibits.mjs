@@ -2,6 +2,7 @@ import { liveRoom, roomBy, roomRole } from '../identity/roster.mjs';
 import { code, expect, fields, integer, ordered, text, utc } from '../trust/values.mjs';
 import { certificateBy, checkCertificate, currentState } from './certificates.mjs';
 import { declarationBy } from './declarations.mjs';
+import { correctionForArrival, effectiveArrivals, effectivePerson, effectiveUsed, isCountedArrival } from './corrections.mjs';
 
 function exhibitBy(db, id) {
   const exhibit = db.get('SELECT * FROM exhibits WHERE id=?', code(id));
@@ -65,9 +66,12 @@ export function exhibitCheckin(db, ctx, raw) {
     'exhibit_desk', '本工位不办理该场次');
   const verified = checkCertificate(db, ctx.actor, raw.certificate, 'showcase', ctx.at);
   expect(verified.current && raw.certificate.body.room === exhibit.room, 'exhibit_certificate', '凭证未获当前场次受理资格');
-  expect(!db.get('SELECT id FROM exhibit_arrivals WHERE exhibit=? AND alias=?', exhibit.id, verified.alias),
-    'exhibit_duplicate', '此课内身份已经到场');
-  const used = db.get('SELECT COUNT(*) AS used FROM exhibit_arrivals WHERE exhibit=?', exhibit.id).used;
+  const presenter = db.get('SELECT d.person AS person FROM certificates c JOIN declarations d ON d.id=c.declaration WHERE c.id=?',
+    verified.id).person;
+  const already = effectiveArrivals(db, exhibit.id)
+    .find((item) => item.counted && item.effectivePerson === presenter);
+  expect(!already, 'exhibit_duplicate', '此课内身份已经到场');
+  const used = effectiveUsed(db, exhibit.id);
   expect(used < exhibit.capacity, 'exhibit_capacity', '场次已经满员');
   db.run('INSERT INTO exhibit_arrivals VALUES(?,?,?,?,?,?,?)', ctx.id, exhibit.id, desk,
     verified.id, verified.alias, ctx.actor, ctx.at);
@@ -82,12 +86,23 @@ export function exhibitView(db, ctx, raw) {
   const limit = integer(raw.limit ?? 25, 1, 60);
   const hits = db.all('SELECT id,desk,certificate,alias,verifier,checked FROM exhibit_arrivals ' +
     'WHERE exhibit=? AND id>? ORDER BY id LIMIT ?', exhibit.id, after, limit + 1);
-  const items = hits.slice(0, limit).map((item) => ({
-    ...item, current: currentState(db, certificateBy(db, item.certificate), ctx.at) === 'current',
-  }));
-  const { used } = db.get('SELECT COUNT(*) AS used FROM exhibit_arrivals WHERE exhibit=?', exhibit.id);
+  const items = hits.slice(0, limit).map((item) => {
+    const correction = correctionForArrival(db, item.id);
+    return {
+      ...item, current: currentState(db, certificateBy(db, item.certificate), ctx.at) === 'current',
+      effectivePerson: effectivePerson(db, item), counted: isCountedArrival(db, item),
+      correction: correction ? {
+        id: correction.id,
+        state: correction.decision === 'accept' ? 'accepted' : correction.decision === 'reject' ? 'rejected' : 'pending',
+        decision: correction.decision, resolution: correction.resolution, claimant: correction.claimant,
+        reviewer: correction.reviewer, decided: correction.decided,
+      } : null,
+    };
+  });
+  const recorded = db.get('SELECT COUNT(*) AS used FROM exhibit_arrivals WHERE exhibit=?', exhibit.id).used;
+  const used = effectiveUsed(db, exhibit.id);
   const room = roomBy(db, exhibit.room);
   return { exhibit: exhibit.id, room: room.id, label: exhibit.label,
     state: room.closed === null ? exhibitStatus(exhibit, ctx.at) : 'closed',
-    capacity: exhibit.capacity, attended: used, items, next: hits.length > limit ? items.at(-1).id : null };
+    capacity: exhibit.capacity, attended: used, recorded, items, next: hits.length > limit ? items.at(-1).id : null };
 }

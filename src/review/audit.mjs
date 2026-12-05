@@ -1,5 +1,6 @@
 import { role } from '../identity/roster.mjs';
 import { fields, hash, integer, sha } from '../trust/values.mjs';
+import { correctionAudit } from '../work/corrections.mjs';
 
 export const origin = '0'.repeat(64);
 
@@ -30,7 +31,28 @@ function discrepancy(db) {
       'OR a.checked>=c.expires OR a.checked<e.starts OR a.checked>=e.ends ' +
       'OR (e.closed IS NOT NULL AND a.checked>e.closed)'],
     ['exhibit-capacity', 'SELECT e.id AS id FROM exhibits e WHERE (SELECT COUNT(*) FROM exhibit_arrivals a ' +
-      'WHERE a.exhibit=e.id)>e.capacity'],
+      'WHERE a.exhibit=e.id AND NOT EXISTS (SELECT 1 FROM arrival_corrections c WHERE c.arrival=a.id ' +
+      "AND c.decision='accept' AND c.resolution='already-arrived'))>e.capacity"],
+    ['correction-link', 'SELECT c.id AS id FROM arrival_corrections c JOIN exhibit_arrivals a ON a.id=c.arrival ' +
+      'JOIN exhibits e ON e.id=a.exhibit WHERE c.exhibit<>a.exhibit OR c.room<>e.room OR ' +
+      'c.original_alias<>a.alias OR c.seen_certificate<>a.certificate OR c.opened_by<>a.verifier'],
+    ['correction-decision', "SELECT c.id AS id FROM arrival_corrections c WHERE c.decision IS NOT NULL AND (" +
+      'c.reviewer IS NULL OR c.decided IS NULL OR c.decided<c.opened OR c.reviewer=c.opened_by OR ' +
+      'c.hold_proof IS NULL OR c.certified_by IS NULL OR c.decision NOT IN (\'accept\',\'reject\') OR ' +
+      "(c.decision='accept' AND c.resolution NOT IN ('reattributed','already-arrived')) OR " +
+      "(c.decision='reject' AND c.resolution IS NOT NULL))"],
+    ['correction-timing', 'SELECT c.id AS id FROM arrival_corrections c JOIN exhibit_arrivals a ON a.id=c.arrival ' +
+      'JOIN exhibits e ON e.id=a.exhibit WHERE c.opened<a.checked OR c.opened>=e.ends OR ' +
+      '(c.hold_at IS NOT NULL AND (c.hold_at<c.opened OR c.hold_at>c.expires)) OR ' +
+      '(c.certified_at IS NOT NULL AND c.certified_at<c.hold_at) OR ' +
+      '(c.decided IS NOT NULL AND c.certified_at IS NULL) OR ' +
+      '(c.decided IS NOT NULL AND c.decided<c.certified_at)'],
+    ['effective-duplicate', 'SELECT x.effective AS id FROM ( ' +
+      'SELECT CASE WHEN c.decision=\'accept\' AND c.resolution=\'reattributed\' THEN c.claimant ELSE d.person END AS effective, ' +
+      'a.exhibit AS exhibit FROM exhibit_arrivals a JOIN certificates k ON k.id=a.certificate ' +
+      'JOIN declarations d ON d.id=k.declaration LEFT JOIN arrival_corrections c ON c.arrival=a.id ' +
+      "WHERE NOT (c.decision='accept' AND c.resolution='already-arrived') ) x " +
+      'GROUP BY x.exhibit,x.effective HAVING COUNT(*)>1'],
     ['seat-repair', 'SELECT h.id AS id FROM seat_repairs h WHERE h.decision IS NOT NULL ' +
       'AND (h.reviewer IS NULL OR h.decided<h.opened OR h.reviewer=h.proposer OR h.opened<h.hindered)'],
     ['receipt-scope', 'SELECT v.id AS id FROM verifications v JOIN certificates c ON c.id=v.certificate ' +
@@ -62,6 +84,7 @@ export function audit(db, ctx, args) {
   const current = bound === head.seq;
   if (current) {
     problems.push(...discrepancy(db));
+    problems.push(...correctionAudit(db));
     const store = db.get('SELECT clock FROM settings');
     if (head.at !== store.clock) problems.push({ id: String(head.seq), rule: 'ledger-clock' });
   }

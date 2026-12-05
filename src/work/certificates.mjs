@@ -60,21 +60,26 @@ export function currentState(db, entry, at) {
   return later ? 'superseded' : 'current';
 }
 
-export function checkCertificate(db, actor, presented, audience, at) {
+export function authenticatePacket(db, presented) {
   fields(presented, ['body', 'signature']);
   const body = presented.body;
   fields(body, ['schema', 'site', 'id', 'room', 'audience', 'alias', 'material', 'assistance', 'revision', 'issued', 'expires']);
   code(body.id);
   sha(body.alias);
   sha(body.material);
-  const who = roomRole(db, actor, code(body.room), ['audit', 'verifier']);
-  const scope = one(audience, audiences);
-  expect(scope === body.audience, 'audience', '凭证未签发给此使用场合');
   const site = db.get('SELECT site,public FROM settings WHERE singleton=1');
   expect(body.schema === 1 && site.site === body.site, 'certificate_issuer', '凭证发行方不符');
   checkSignature(site.public, 'certificate', body, presented.signature);
   const record = certificateBy(db, body.id);
   expect(record.body === canonical(body) && record.signature === presented.signature, 'certificate_receipt', '签名件与原发行记录不同');
+  return { record, body, site: site.site, publicKey: site.public };
+}
+
+export function checkCertificate(db, actor, presented, audience, at) {
+  const { record, body } = authenticatePacket(db, presented);
+  const who = roomRole(db, actor, code(body.room), ['audit', 'verifier']);
+  const scope = one(audience, audiences);
+  expect(scope === body.audience, 'audience', '凭证未签发给此使用场合');
   const status = currentState(db, record, at);
   return { id: record.id, alias: record.pseudonym, audience: record.audience, material: body.material,
     authentic: true, current: status === 'current', status, inspector: who.id };

@@ -84,7 +84,37 @@ CREATE TABLE IF NOT EXISTS exhibit_arrivals (
   id TEXT PRIMARY KEY, exhibit TEXT NOT NULL REFERENCES exhibits, desk TEXT NOT NULL,
   certificate TEXT NOT NULL REFERENCES certificates, alias TEXT NOT NULL,
   verifier TEXT NOT NULL REFERENCES staff, checked INTEGER NOT NULL,
-  UNIQUE(exhibit,alias), FOREIGN KEY(exhibit,desk) REFERENCES exhibit_desks(exhibit,desk)
+  FOREIGN KEY(exhibit,desk) REFERENCES exhibit_desks(exhibit,desk)
+) STRICT;
+CREATE TABLE IF NOT EXISTS arrival_corrections (
+  id TEXT PRIMARY KEY,
+  arrival TEXT NOT NULL REFERENCES exhibit_arrivals(id),
+  exhibit TEXT NOT NULL REFERENCES exhibits(id),
+  room TEXT NOT NULL REFERENCES rooms(id),
+  original_alias TEXT NOT NULL,
+  seen_certificate TEXT NOT NULL REFERENCES certificates(id),
+  seen_document TEXT NOT NULL,
+  claimant TEXT NOT NULL REFERENCES people(id),
+  nonce TEXT NOT NULL UNIQUE,
+  expires INTEGER NOT NULL,
+  opened_by TEXT NOT NULL REFERENCES staff,
+  opened INTEGER NOT NULL,
+  open_note TEXT NOT NULL,
+  hold_credential TEXT REFERENCES credentials(id),
+  hold_epoch INTEGER,
+  hold_proof TEXT,
+  hold_at INTEGER,
+  material TEXT,
+  certified_by TEXT REFERENCES staff,
+  certified_at INTEGER,
+  certification_note TEXT,
+  decision TEXT,
+  decided INTEGER,
+  reviewer TEXT REFERENCES staff,
+  review_note TEXT,
+  resolution TEXT,
+  resolved_arrival TEXT REFERENCES exhibit_arrivals(id),
+  UNIQUE(arrival)
 ) STRICT;
 CREATE TABLE IF NOT EXISTS seat_repairs (
   id TEXT PRIMARY KEY, seat TEXT NOT NULL REFERENCES seats, hindered INTEGER NOT NULL,
